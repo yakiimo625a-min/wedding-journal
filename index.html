@@ -1035,6 +1035,97 @@ table.quote td.best{box-shadow:inset 0 0 0 3px var(--positive)}
   .exp-table .e-settle .s-none{display:none}
 }
 .exp-table .e-settle .s-none{color:var(--ink-3)}
+
+/* contracts */
+.ct-strip{padding-bottom:12px}
+.ct-strip-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.ct-strip-head h2{margin:0;font-size:18px;font-weight:800}
+.ct-strip-head .note{font-weight:500;font-size:13px;margin-left:6px}
+.ct-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.ct-row::-webkit-scrollbar{display:none}
+.ct-card{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:22px;background:var(--tb);text-decoration:none;color:var(--ink);min-height:108px;transition:transform .15s}
+.ct-card:hover{transform:translateY(-2px)}
+.ct-cat{font-size:12px;font-weight:700;color:rgba(27,20,32,.6)}
+.ct-card strong{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.ct-next{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.7);border-radius:999px;padding:3px 10px;width:fit-content}
+.ct-next.dim,.dim{color:var(--ink-3);font-weight:500}
+.ct-cta{display:flex;gap:14px;align-items:center;background:#fff;border-radius:22px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.ct-cta .picto{width:36px;height:36px;padding:8px;box-sizing:content-box;background:var(--lav);border-radius:14px}
+.ct-cta span{display:flex;flex-direction:column;gap:2px}.ct-cta small{color:var(--ink-3)}
+.ct-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.ct-stat{border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.ct-stat span{font-size:13px;font-weight:600;color:rgba(27,20,32,.62)}
+.ct-stat strong{font-size:28px;font-weight:800;letter-spacing:-.04em}
+.ct-stat strong em{font-style:normal;font-size:15px;font-weight:600;color:rgba(27,20,32,.5)}
+.ct-stat small{font-size:12px;color:rgba(27,20,32,.65)}
+.ct-stat.s1{background:var(--lav)}.ct-stat.s2{background:var(--ink);color:#fff}.ct-stat.s2 span,.ct-stat.s2 small{color:rgba(255,255,255,.7)}.ct-stat.s3{background:var(--mint)}.ct-stat.s4{background:var(--yellow)}
+.ct-sec{padding-top:36px}
+.ct-sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ct-sec-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.ct-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.ct-vcard{position:relative;background:#fff;border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 6px 0 var(--tb)}
+.ct-vtop{display:flex;align-items:center;gap:6px}
+.ct-vtop .ct-cat{background:var(--tb);color:var(--ink);padding:3px 10px;border-radius:999px}
+.ct-edit{margin-left:auto;width:34px;height:34px}
+.ct-edit .i{width:16px;height:16px}
+.ct-vcard h3{margin:4px 0 0;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.ct-staff{margin:0;font-size:13px;color:var(--ink-2);line-height:1.5}
+.ct-vfoot{margin-top:auto;padding-top:10px;display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;border-top:1px solid var(--line-soft)}
+.ct-sum{font-weight:700;white-space:nowrap}.ct-sum.ok{color:var(--positive)}
+.ct-todo{display:flex;flex-wrap:wrap;gap:8px}
+.ct-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed #BDB6C6;background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+.ct-chip small{font-weight:600;color:var(--ink-3);font-size:12px}
+button.ct-chip:hover{border-style:solid;border-color:var(--ink)}
+.ct-sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;align-items:start}
+.ct-scard{background:#fff;border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;padding-bottom:10px}
+.ct-scard header{background:var(--tb);padding:16px 18px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ct-scard header h3{margin:0;font-size:19px;font-weight:800}
+.ct-scard header h3 span{font-size:14px;font-weight:600;color:var(--ink-2)}
+.ct-scard header p{margin:4px 0 0;font-size:13px;font-weight:700}
+.ct-scard header .icon-btn{width:34px;height:34px;background:rgba(255,255,255,.6)}
+.ct-scard header .icon-btn .i{width:16px;height:16px}
+.ct-notes{margin:12px 18px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.ct-notes li.is-star{color:#A1250C;font-weight:700}.ct-notes li.is-star::before{content:"★ "}
+.ct-lines{display:flex;flex-direction:column;padding:6px 10px 0}
+.ct-line{all:unset;box-sizing:border-box;display:grid;grid-template-columns:96px 1fr auto;gap:10px;align-items:baseline;padding:9px 8px;border-radius:10px;cursor:pointer;font-size:14px}
+.ct-line:hover{background:var(--sunken)}
+.ct-line:focus-visible{outline:2px solid var(--ink)}
+.ct-line .k{color:var(--ink-3);font-weight:600;font-size:13px}
+.ct-line .v{font-weight:600;line-height:1.45}
+.ct-line .d{font-size:12px;font-weight:800;background:var(--yellow);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ct-line.none .v{color:#A1250C;font-weight:700}
+.ct-line.no .v{color:var(--ink-3);text-decoration:line-through}
+.ct-line.svc .v{color:#B23A6B}
+.ct-line.ind .v::before{content:"개별";font-size:11px;font-weight:800;background:var(--lav);border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.ct-scard .linkish{margin:4px 18px 0;align-self:flex-start}
+.ct-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.ct-pay,.ct-perks{background:#fff;border-radius:var(--r);padding:22px}
+.ct-pgroup{margin-bottom:14px}
+.ct-pgroup h3{margin:0 0 6px;font-size:15px;font-weight:800;display:flex;justify-content:space-between}
+.ct-prow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.ct-pname{all:unset;cursor:pointer;font-weight:600;font-size:14px}
+.ct-pname:hover{text-decoration:underline}
+.ct-prow.paid .ct-pname{color:var(--ink-3)}
+.ct-pamt{font-weight:800;font-variant-numeric:tabular-nums}
+.ct-pnotes{margin:12px 0 0;padding:14px 16px;list-style:none;background:var(--yellow);border-radius:16px;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.ct-pnotes b{color:#A1250C}
+.ct-notice{margin-top:12px;font-size:12px;color:var(--ink-3);line-height:1.6}
+.ct-notice p{margin:2px 0}
+.ct-perk{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:10px 12px;border-radius:14px;cursor:pointer}
+.ct-perk:hover{background:var(--sunken)}
+.ct-perk span{font-size:12px;font-weight:700;color:var(--ink-3)}
+.ct-perk b{font-size:14px;font-weight:600;line-height:1.45}
+.cal-item.ct{background:var(--mint);color:#11573C;text-decoration:none}
+.event.ct-ev{text-decoration:none;color:inherit}
+@media (max-width:900px){.ct-stats{grid-template-columns:1fr 1fr}.ct-two{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .ct-row{grid-auto-columns:140px;margin:0 -20px;padding:0 20px 4px}
+  .ct-stat{padding:16px}.ct-stat strong{font-size:22px}
+  .ct-line{grid-template-columns:80px 1fr;}.ct-line .d{grid-column:2;justify-self:start}
+  .ct-pay,.ct-perks{padding:16px}
+  .ct-prow{grid-template-columns:1fr auto}.ct-prow .settle{grid-column:1/-1;justify-self:start}
+  .tabbar a{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
@@ -1160,18 +1251,18 @@ const DECO_FLOWER = `<svg class="deco" viewBox="0 0 100 100" aria-hidden="true">
 const PASTELS = ['#E7DEFF','#FCD9EC','#D5EEE8','#FDEDB5','#FFE0D1','#DDE7FF'];
 const pastelOf = (t) => PASTELS[[...String(t || '')].reduce((a, c) => a + c.charCodeAt(0), 0) % PASTELS.length];
 function weekStrip() {
-  const out = [], base = new Date(); base.setHours(0,0,0,0);
+  const out = [], base = new Date(); base.setHours(0,0,0,0); const cevs = contractEvents();
   const wd = (typeof WD !== 'undefined') ? WD : ['일','월','화','수','목','금','토'];
   for (let i = 0; i < 7; i++) {
     const d = new Date(base); d.setDate(base.getDate() + i);
     const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const n = DB.events.filter(e => e.date === k).length + DB.tasks.filter(t => t.due === k && !truthy(t.done)).length;
+    const n = cevs.filter(x => x.date === k).length + DB.events.filter(e => e.date === k).length + DB.tasks.filter(t => t.due === k && !truthy(t.done)).length;
     out.push(`<button class="day-pill ${i === 0 ? 'today' : ''}" data-act="cal-add-event" data-date="${k}" aria-label="${d.getMonth()+1}월 ${d.getDate()}일 ${wd[d.getDay()]}요일, 일정 ${n}개, 일정 추가">
       <span class="dp-star" aria-hidden="true">${n ? '●' : ''}</span><span class="dp-w">${wd[d.getDay()]}</span><b>${d.getDate()}</b></button>`);
   }
   return `<div class="wrap week-strip" role="group" aria-label="이번 주">${out.join('')}</div>`;
 }
-const TABS = [['#', '홈', 'house', 'home'], ['#budget', '예산', 'wallet', 'home'], ['#/checklist', '체크', 'check', 'checklist'], ['#/venues', '웨딩홀', 'hall', 'venues'], ['#/photo', '촬영', 'camera', 'photo'], ['#/people', '사람', 'people', 'people'], ['#/guide', '가이드', 'plan', 'guide']];
+const TABS = [['#', '홈', 'house', 'home'], ['#budget', '예산', 'wallet', 'home'], ['#/vendors', '계약', 'doc', 'vendors'], ['#/checklist', '체크', 'check', 'checklist'], ['#/venues', '웨딩홀', 'hall', 'venues'], ['#/photo', '촬영', 'camera', 'photo'], ['#/people', '사람', 'people', 'people'], ['#/guide', '가이드', 'plan', 'guide']];
 const COUPLE_SVG = `<svg viewBox="0 0 62 50" role="img" aria-label="신랑과 신부"><circle cx="18" cy="10" r="6"/><path d="M6 48V31q0-10 12-10t12 10v17"/><path d="M14 24l4 3 4-3v6l-4-3-4 3z"/><path d="M18 27v13"/><circle cx="44" cy="10" r="6"/><path d="M39 6q-6 10-7 24"/><path d="M38 21h12l2 10 6 17H30l6-17z"/><path d="M36 31h16"/></svg>`;
 
 /* ---------- utils ---------- */
@@ -1293,7 +1384,7 @@ const setting = (k, fb = '') => (DB.settings.find(s => s.id === k) || {}).value 
 const setSetting = (k, v) => store.upsert('settings', { id: k, value: String(v) });
 
 /* ---------- view state ---------- */
-function pageFromHash() { const h = location.hash; return h === '#/checklist' ? 'checklist' : h === '#/venues' ? 'venues' : h === '#/guide' ? 'guide' : h === '#/people' ? 'people' : h === '#/photo' ? 'photo' : 'home'; }
+function pageFromHash() { const h = location.hash; return h === '#/checklist' ? 'checklist' : h === '#/venues' ? 'venues' : h === '#/guide' ? 'guide' : h === '#/people' ? 'people' : h === '#/photo' ? 'photo' : h === '#/vendors' ? 'vendors' : 'home'; }
 const ui = { q: '', cat: '전체', view: 'card', showDone: false, lastBudget: '', page: pageFromHash(), clFilter: 'all', clView: 'list', calMonth: todayStr().slice(0, 7), venueView: 'card', venueSort: 'total', tierFilter: 'all', whoFilter: 'all', peopleView: (typeof innerWidth === 'number' && innerWidth < 640) ? 'agenda' : 'lane', laneOffset: 0, homeView: (() => { try { return localStorage.getItem('weddingHub.homeView') || 'list'; } catch (e) { return 'list'; } })() };
 
 /* ---------- derived ---------- */
@@ -1429,7 +1520,7 @@ function render() {
   $('#app').innerHTML = `
   <header class="top"><div class="wrap">
     <a class="brand" href="#">Our Wedding Journal</a>
-    <nav class="nav" aria-label="섹션"><a href="#archive">아카이브</a><a href="#budget">예산</a><a href="#week">일정</a><a href="#/checklist" ${ui.page === 'checklist' ? 'aria-current="page"' : ''}>체크리스트</a><a href="#/venues" ${ui.page === 'venues' ? 'aria-current="page"' : ''}>웨딩홀 비교</a><a href="#/photo" ${ui.page === 'photo' ? 'aria-current="page"' : ''}>웨딩 촬영</a><a href="#/people" ${ui.page === 'people' ? 'aria-current="page"' : ''}>사람·일정</a><a href="#/guide" ${ui.page === 'guide' ? 'aria-current="page"' : ''}>가이드</a></nav>
+    <nav class="nav" aria-label="섹션"><a href="#archive">아카이브</a><a href="#budget">예산</a><a href="#week">일정</a><a href="#/checklist" ${ui.page === 'checklist' ? 'aria-current="page"' : ''}>체크리스트</a><a href="#/venues" ${ui.page === 'venues' ? 'aria-current="page"' : ''}>웨딩홀 비교</a><a href="#/vendors" ${ui.page === 'vendors' ? 'aria-current="page"' : ''}>계약 업체</a><a href="#/photo" ${ui.page === 'photo' ? 'aria-current="page"' : ''}>웨딩 촬영</a><a href="#/people" ${ui.page === 'people' ? 'aria-current="page"' : ''}>사람·일정</a><a href="#/guide" ${ui.page === 'guide' ? 'aria-current="page"' : ''}>가이드</a></nav>
     <div class="top-actions">
       <button class="btn ghost icon-btn" data-act="refresh" aria-label="새로고침">${icon('refresh')}</button>
       <button class="btn ghost icon-btn" data-act="settings" aria-label="설정">${icon('gear')}</button>
@@ -1438,7 +1529,7 @@ function render() {
   </div></header>
   ${isLive() ? '' : `<div class="banner"><div class="wrap">체험 모드예요. 지금은 이 브라우저에만 저장되고, 구글시트를 연결하면 태현 님과 같이 쓸 수 있어요.</div></div>`}
   <main>
-  ${ui.page === 'checklist' ? checklistHtml({ cur, dd, taskHtml }) : ui.page === 'venues' ? venuesHtml() : ui.page === 'guide' ? guideHtml() : ui.page === 'people' ? peopleHtml() : ui.page === 'photo' ? photoHtml() : `
+  ${ui.page === 'checklist' ? checklistHtml({ cur, dd, taskHtml }) : ui.page === 'venues' ? venuesHtml() : ui.page === 'guide' ? guideHtml() : ui.page === 'people' ? peopleHtml() : ui.page === 'photo' ? photoHtml() : ui.page === 'vendors' ? vendorsHtml() : `
   <div class="wrap"><section class="hero">
     <div>
       <span class="eyebrow">결혼 준비 기록 · ${today.replace(/-/g, '.')}</span>
@@ -1451,6 +1542,7 @@ function render() {
     </div>
     <div class="kpis">${kpis.map((k, ki) => `<div class="kpi k${ki + 1}">${ki === 0 ? DECO_FLOWER : ''}<span>${k.href ? `<a href="${k.href}" class="kpi-link">${esc(k.label)}</a>` : esc(k.label)}</span><strong>${esc(k.value)}</strong><div class="bar ${k.pct > 100 ? 'over' : ''}"><i style="width:${Math.min(100, Math.max(0, k.pct))}%"></i></div><span>${esc(k.sub)}</span></div>`).join('')}</div>
   </section></div>
+  ${contractsStrip()}
 
   <section id="week" class="band">
     <div class="wrap band-top">
@@ -1475,7 +1567,9 @@ function render() {
     </div>
     <div>
       <div class="band-head"><h2>다가오는 일정</h2><button class="btn ghost" data-act="new" data-sheet="events">${icon('plus')}일정</button></div>
-      ${events.length ? events.map(e => `<button class="event" data-act="edit" data-sheet="events" data-id="${esc(e.id)}"><span class="ed">${mmdd(e.date) || '미정'}</span><span class="et">${esc(e.title)}</span><span class="en">${whoTags(whoList(e))} ${esc([e.time, e.note].filter(Boolean).join(' '))}</span></button>`).join('') : '<div class="empty-mini">예정된 일정이 없어요. 투어나 상담 일정을 추가해 보세요.</div>'}
+      ${(() => { const up = [...events.map(e => ({ d: e.date || '9999', h: `<button class="event" data-act="edit" data-sheet="events" data-id="${esc(e.id)}"><span class="ed">${mmdd(e.date) || '미정'}</span><span class="et">${esc(e.title)}</span><span class="en">${whoTags(whoList(e))} ${esc([e.time, e.note].filter(Boolean).join(' '))}</span></button>` })),
+        ...contractEvents().filter(x => x.date >= today).map(x => ({ d: x.date, h: `<a class="event ct-ev" href="#/vendors"><span class="ed">${mmdd(x.date)}</span><span class="et">${esc(x.title)}</span><span class="en"><span class="badge">계약</span> ${esc(x.time || '')}</span></a>` }))].sort((a, b) => a.d.localeCompare(b.d)).slice(0, 6);
+        return up.length ? up.map(x => x.h).join('') : '<div class="empty-mini">예정된 일정이 없어요. 투어나 상담 일정을 추가해 보세요.</div>'; })()}
     </div>
   </div>`}
   </section>
@@ -1585,6 +1679,7 @@ function calendarHtml(visible, mode = 'task') {
   const today = todayStr();
   const wedding = activeWedding().date;
   const tasks = DB.tasks.filter(t => t.due && visible(t));
+  const cevs = contractEvents();
   const noDue = DB.tasks.filter(t => !t.due && visible(t) && !truthy(t.done));
   const cells = [];
   for (let i = 0; i < first.getDay(); i++) cells.push('<div class="cal-cell blank" aria-hidden="true"></div>');
@@ -1595,6 +1690,7 @@ function calendarHtml(visible, mode = 'task') {
     const items = [
       ...(k === wedding ? [`<span class="cal-item wed">결혼식${activeWedding().time ? ' ' + esc(activeWedding().time) : ''}</span>`] : []),
       ...es.map(e => `<button class="cal-item ev" data-act="edit" data-sheet="events" data-id="${esc(e.id)}">${esc(e.time ? e.time + ' ' : '')}${esc(e.title)}</button>`),
+      ...cevs.filter(x => x.date === k && x.date !== wedding).map(x => `<a class="cal-item ct" href="#/vendors">${esc(x.time ? x.time + ' ' : '')}${esc(x.title)}</a>`),
       ...ts.map(t => `<button class="cal-item ${truthy(t.done) ? 'done' : t.due < today ? 'late' : ''}" data-act="edit" data-sheet="tasks" data-id="${esc(t.id)}">${esc(t.title)}</button>`)
     ];
     const dow = (first.getDay() + d - 1) % 7;
@@ -2378,6 +2474,274 @@ function openFinalVenue() {
   });
 }
 
+/* ---------- contracts (planner summary) ---------- */
+const CT_EMPTY = () => ({ roster: [], sections: [], payments: [], notes: [], notices: [], perks: [] });
+function contractsData() { const c = jsonSetting('contracts', null); return c && typeof c === 'object' ? Object.assign(CT_EMPTY(), c) : CT_EMPTY(); }
+function saveContracts(c) { return setSetting('contracts', JSON.stringify(c)); }
+function mutContracts(fn) { const c = contractsData(); fn(c); return saveContracts(c); }
+const WDK = ['일','월','화','수','목','금','토'];
+const padT = (t) => t ? t.replace(/^(\d):/, '0$1:') : '';
+function inferDate(str) {
+  const m = String(str || '').match(/(?:(\d{4})[.\/-])?(\d{1,2})\/(\d{1,2})(?:\s*\(([일월화수목금토])\))?/);
+  if (!m) return '';
+  const mo = +m[2], da = +m[3]; if (mo < 1 || mo > 12 || da < 1 || da > 31) return '';
+  const p2 = n => String(n).padStart(2, '0'), today = todayStr(), y0 = +today.slice(0, 4);
+  const years = m[1] ? [+m[1]] : [y0, y0 + 1, y0 + 2];
+  const ok = years.map(y => `${y}-${p2(mo)}-${p2(da)}`).filter(k => { const d = new Date(k + 'T00:00:00'); return d.getMonth() + 1 === mo && (!m[4] || WDK[d.getDay()] === m[4]); });
+  return ok.find(k => k >= today) || ok[0] || '';
+}
+const firstTime = (s) => padT((String(s || '').match(/\d{1,2}:\d{2}/) || [''])[0]);
+function parseMoney(s) { s = String(s || '').replace(/,/g, ''); let m = s.match(/(\d+(?:\.\d+)?)\s*만\s*원?/); if (m) return Math.round(+m[1] * 10000); m = s.match(/(\d+)\s*원/); return m ? +m[1] : 0; }
+function parsePlanner(text) {
+  const out = CT_EMPTY();
+  let sec = null, mode = 'none', payee = '';
+  const strip = (l) => l.replace(/^[-*•]\s*/, '');
+  for (const raw of String(text || '').replace(/\r/g, '').split('\n')) {
+    const line = raw.trim(); if (!line) continue;
+    if (/^[-=_~]{3,}$/.test(line)) { mode = 'none'; sec = null; continue; }
+    if (/^[▪◾■◼●◆]/.test(line)) {
+      const body = line.replace(/^[▪◾■◼●◆]️?\s*/, '');
+      const parts = body.split('|'), title = parts[0].trim(), right = parts.slice(1).join('|').trim();
+      if (/제휴|혜택/.test(title)) { mode = 'perks'; sec = null; continue; }
+      const vendor = right.replace(/(?:\d{4}[.\/-])?\d{1,2}\/\d{1,2}(?:\s*\([일월화수목금토]\))?/, '').replace(/\d{1,2}:\d{2}/, '').replace(/\s+/g, ' ').trim();
+      sec = { id: uid(), title, vendor, date: inferDate(right), time: firstTime(right), rows: [], notes: [] };
+      out.sections.push(sec); mode = 'sec'; continue;
+    }
+    if (/^💳/.test(line) || /결제\s*안내/.test(line)) { mode = 'pay'; payee = ''; sec = null; continue; }
+    if (/^⚠/.test(line)) { mode = 'notice'; continue; }
+    if (mode === 'pay' && /^[✔✓☑]/.test(line)) { payee = line.replace(/^[✔✓☑]️?\s*/, '').trim(); continue; }
+    const isItem = /^[-*•]/.test(line);
+    const kv = isItem ? strip(line).match(/^([^:：]+?)\s*[:：]\s*(.*)$/) : null;
+    if (mode === 'pay' && isItem) {
+      const txt = strip(line);
+      const name = (kv ? `${kv[1].trim()} · ${kv[2].trim()}` : txt).replace(/\(\s*[\d,.]+\s*만?\s*원\s*\)/, '').replace(/\s+/g, ' ').trim();
+      out.payments.push({ id: uid(), payee: payee || '결제', name, amount: parseMoney(txt), paid: '' });
+      continue;
+    }
+    if (mode === 'pay') { out.notes.push(line.replace(/^[★☆*]\s*/, '')); continue; }
+    if (mode === 'notice') { out.notices.push(strip(line)); continue; }
+    if (mode === 'perks') { out.perks.push(kv ? { id: uid(), k: kv[1].trim(), v: kv[2].trim() } : { id: uid(), k: strip(line), v: '' }); continue; }
+    if (mode === 'sec' && sec) {
+      if (kv && !/^\d+$/.test(kv[1].trim())) { const v = kv[2].trim(); sec.rows.push({ id: uid(), k: kv[1].trim(), v, date: inferDate(v), time: firstTime(v) }); }
+      else sec.notes.push(line.replace(/^<\s*(.*?)\s*>$/, '$1'));
+      continue;
+    }
+    out.notes.push(line);
+  }
+  out.roster = deriveRoster(out);
+  return out;
+}
+function deriveRoster(c) {
+  const R = [], CAT = { '촬영': '스튜디오', '본식': '웨딩홀' };
+  const has = (name) => { const a = name.split(' ')[0]; return R.some(r => r.name.includes(a) || name.includes(r.name.split(' ')[0])); };
+  c.sections.forEach(s => {
+    if (!s.vendor) return;
+    const staff = s.notes.filter(n => !/^[★☆]/.test(n)).map(n => n.replace(/^mp\s+/i, '메이크업 ').replace(/^h\s+/i, '헤어 ')).join(' · ');
+    R.push({ id: uid(), cat: CAT[s.title] || s.title, name: s.vendor.replace(/\s*지정\s*/, ' ').trim(), staff: [/지정/.test(s.vendor) ? '지정' : '', staff].filter(Boolean).join(' · '), how: '', memo: '' });
+  });
+  c.sections.forEach(s => s.rows.forEach(r => {
+    const v = r.v; if (!v || /^X$|필수\s*X|♥|서비스|필요시|미정/i.test(v)) return;
+    const indiv = /^개별/.test(v), inner = (v.match(/\(([^)]*)\)/) || [])[1] || '';
+    const name = indiv ? inner.split(/[\/·,]/)[0].trim() : v.replace(/\([^)]*\)/g, '').trim();
+    if (!name || /^\d/.test(name) || has(name)) return;
+    R.push({ id: uid(), cat: r.k, name, staff: '', how: indiv ? '개별' : '', memo: indiv ? inner.split(/[\/·,]/).slice(1).join(' ').trim() : '' });
+  }));
+  return R;
+}
+function rosterPays(c) {
+  const map = {};
+  c.payments.forEach(p => {
+    const toks = p.name.replace(/[·:()]/g, ' ').split(/\s+/).filter(t => t.length >= 2 && !/결제|지정비|지정|시간|스튜디오|메이크업|헤어|드레스|본식|작가/.test(t));
+    let best = null, bs = 0;
+    c.roster.forEach(r => { const hay = `${r.name} ${r.staff}`; const sc = toks.filter(t => hay.includes(t) || hay.includes(t.replace(/(님)$/, ''))).length; if (sc > bs) { bs = sc; best = r; } });
+    if (best) (map[best.id] = map[best.id] || []).push(p);
+  });
+  return map;
+}
+function rosterDates(c, r) {
+  const key = String(r.name || '').split(' ')[0], ds = [];
+  if (!key) return ds;
+  c.sections.forEach(s => {
+    const own = s.vendor && s.vendor.includes(key);
+    if (own && s.date) ds.push({ date: s.date, time: s.time, label: s.title });
+    s.rows.forEach(x => { if (own && x.date) ds.push({ date: x.date, time: x.time, label: x.k }); else if (!own && x.v && x.v.includes(key) && s.date) ds.push({ date: s.date, time: firstTime(x.v) || s.time, label: `${s.title} ${x.k}` }); });
+  });
+  return ds.sort((a, b) => a.date.localeCompare(b.date));
+}
+function payDeadline(c) {
+  for (const n of c.notes) {
+    const m = n.match(/(촬영|본식)\s*(\d+)\s*주\s*전/); if (!m) continue;
+    const s = c.sections.find(x => x.title.includes(m[1]) && x.date); if (!s) continue;
+    const d = new Date(s.date + 'T00:00:00'); d.setDate(d.getDate() - +m[2] * 7);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  return '';
+}
+function contractEvents(c) {
+  c = c || contractsData(); const out = [];
+  c.sections.forEach(s => {
+    if (s.date) out.push({ date: s.date, time: s.time, title: `${s.title}${s.vendor ? ' · ' + s.vendor : ''}` });
+    s.rows.forEach(r => { if (r.date) out.push({ date: r.date, time: r.time, title: `${s.title} ${r.k}` }); });
+  });
+  const dl = payDeadline(c); if (dl) out.push({ date: dl, time: '', title: '잔금 입금 기한' });
+  return out;
+}
+
+function contractsStrip() {
+  const c = contractsData();
+  if (!c.roster.length) return `<div class="wrap ct-strip"><a class="ct-cta" href="#/vendors">${picto('doc')}<span><b>계약한 업체를 한눈에</b><small>플래너가 정리해 준 내용을 붙여 넣으면 업체·일정·결제가 자동으로 정리돼요</small></span></a></div>`;
+  const today = todayStr();
+  const unbooked = c.sections.reduce((a, s) => a + s.rows.filter(x => !x.v).length, 0);
+  return `<section class="wrap ct-strip" aria-label="계약 업체">
+    <div class="ct-strip-head"><h2>계약 업체 <span class="note">${c.roster.length}곳${unbooked ? ` · 미정 ${unbooked}개` : ''}</span></h2><a class="btn ghost" href="#/vendors">전체 보기</a></div>
+    <div class="ct-row">${c.roster.map((r, i) => { const next = rosterDates(c, r).find(d => d.date >= today);
+      return `<a class="ct-card" href="#/vendors" style="--tb:${PASTELS[i % PASTELS.length]}"><span class="ct-cat">${esc(r.cat)}</span><strong>${esc(r.name)}</strong>${next ? `<span class="ct-next">${mmdd(next.date)} · ${esc(next.label.split(' ')[0])}</span>` : `<span class="ct-next dim">${r.how === '개별' ? '개별 진행' : '일정 없음'}</span>`}</a>`; }).join('')}</div>
+  </section>`;
+}
+
+function vendorsHtml() {
+  const c = contractsData(), today = todayStr(), pays = rosterPays(c);
+  const head = `<section class="cl-hero"><div><span class="eyebrow">Contracts</span><h1>계약 업체</h1><p>지금까지 계약한 업체와 일정, 결제 현황을 한곳에 모았어요. 플래너가 정리해 준 글을 붙여 넣으면 자동으로 나눠져요.</p></div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap"><button class="btn line" data-act="ct-import">플래너 정리 붙여넣기</button><button class="btn" data-act="ct-vendor">${icon('plus')}업체 추가</button></div></section>`;
+  if (!c.roster.length && !c.sections.length) return `<div class="wrap cl">${head}<div class="empty">아직 계약 정보가 없어요. 플래너가 보내준 정리 내용을 그대로 붙여 넣어 보세요.<br><button class="btn" data-act="ct-import">플래너 정리 붙여넣기</button></div></div>`;
+
+  const evs = contractEvents(c).filter(x => x.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const next = evs[0];
+  const total = c.payments.reduce((a, p) => a + num(p.amount), 0), paid = c.payments.filter(p => p.paid).reduce((a, p) => a + num(p.amount), 0);
+  const unbooked = c.sections.flatMap(s => s.rows.filter(x => !x.v).map(x => ({ s, x })));
+  const dl = payDeadline(c);
+  const stats = `<div class="ct-stats">
+    <div class="ct-stat s1"><span>계약 업체</span><strong>${c.roster.length}곳</strong><small>${c.roster.filter(r => r.how === '개별').length}곳 개별 진행</small></div>
+    <div class="ct-stat s2"><span>다음 일정</span><strong>${next ? dday(daysUntil(next.date)) : '—'}</strong><small>${next ? `${mmdd(next.date)} ${esc(next.title)}` : '예정된 일정 없음'}</small></div>
+    <div class="ct-stat s3"><span>결제</span><strong>${won(paid)} <em>/ ${won(total)}</em></strong><small>${dl ? `잔금 기한 ${mmdd(dl)} · ${dday(daysUntil(dl))}` : `${c.payments.filter(p => !p.paid).length}건 남음`}</small></div>
+    <div class="ct-stat s4"><span>아직 미정</span><strong>${unbooked.length}개</strong><small>아래 '정해야 할 것'에서 채워요</small></div>
+  </div>`;
+
+  const roster = `<section class="ct-sec"><div class="ct-sec-head"><h2>계약한 곳</h2></div><div class="ct-grid">${c.roster.map((r, i) => {
+    const ps = pays[r.id] || [], ds = rosterDates(c, r), nx = ds.find(d => d.date >= today);
+    const sum = ps.reduce((a, p) => a + num(p.amount), 0);
+    return `<article class="ct-vcard" style="--tb:${PASTELS[i % PASTELS.length]}">
+      <div class="ct-vtop"><span class="ct-cat">${esc(r.cat)}</span>${r.how === '개별' ? '<span class="badge">개별 진행</span>' : ''}<button class="btn ghost icon-btn ct-edit" data-act="ct-vendor" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 편집">${icon('gear')}</button></div>
+      <h3>${esc(r.name)}</h3>
+      ${r.staff ? `<p class="ct-staff">${esc(r.staff)}</p>` : ''}
+      ${r.memo ? `<p class="ct-staff">${esc(r.memo)}</p>` : ''}
+      <div class="ct-vfoot">
+        <span>${nx ? `<b>${mmdd(nx.date)}</b> ${esc(nx.label)}${nx.time ? ' ' + esc(nx.time) : ''}` : '<span class="dim">예정 일정 없음</span>'}</span>
+        ${sum ? `<span class="ct-sum ${ps.every(p => p.paid) ? 'ok' : ''}">${won(sum)}${ps.every(p => p.paid) ? ' · 완료' : ''}</span>` : ''}
+      </div>
+    </article>`; }).join('')}</div></section>`;
+
+  const todo = unbooked.length ? `<section class="ct-sec"><div class="ct-sec-head"><h2>정해야 할 것</h2><span class="note">눌러서 업체나 내용을 채워요</span></div>
+    <div class="ct-todo">${unbooked.map(({ s, x }) => `<button class="ct-chip" data-act="ct-row" data-sec="${esc(s.id)}" data-id="${esc(x.id)}"><small>${esc(s.title)}</small>${esc(x.k)}</button>`).join('')}</div></section>` : '';
+
+  const rowView = (s, x) => {
+    const v = x.v, cls = !v ? 'none' : /^X$|필수\s*X/i.test(v) ? 'no' : /♥|^\s*서비스|무료/.test(v) ? 'svc' : /^개별/.test(v) ? 'ind' : '';
+    return `<button class="ct-line ${cls}" data-act="ct-row" data-sec="${esc(s.id)}" data-id="${esc(x.id)}"><span class="k">${esc(x.k)}</span><span class="v">${v ? esc(v) : '미정'}</span>${x.date ? `<span class="d">${dday(daysUntil(x.date))}</span>` : ''}</button>`;
+  };
+  const sections = `<section class="ct-sec"><div class="ct-sec-head"><h2>일정별 상세</h2><button class="btn ghost" data-act="ct-sec">${icon('plus')}묶음 추가</button></div>
+    <div class="ct-sgrid">${c.sections.map((s, i) => `<article class="ct-scard">
+      <header style="--tb:${PASTELS[i % PASTELS.length]}"><div><h3>${esc(s.title)}${s.vendor ? ` <span>${esc(s.vendor)}</span>` : ''}</h3>${s.date ? `<p>${esc(fmtDT(s.date, s.time))} · ${dday(daysUntil(s.date))}</p>` : ''}</div><button class="btn ghost icon-btn" data-act="ct-sec" data-id="${esc(s.id)}" aria-label="${esc(s.title)} 편집">${icon('gear')}</button></header>
+      ${s.notes.length ? `<ul class="ct-notes">${s.notes.map(n => `<li class="${/^[★☆]/.test(n) ? 'is-star' : ''}">${esc(n.replace(/^[★☆]\s*/, ''))}</li>`).join('')}</ul>` : ''}
+      <div class="ct-lines">${s.rows.map(x => rowView(s, x)).join('')}</div>
+      <button class="linkish" data-act="ct-row-new" data-sec="${esc(s.id)}">+ 항목 추가</button>
+    </article>`).join('')}</div></section>`;
+
+  const groups = [...new Set(c.payments.map(p => p.payee))];
+  const payments = `<section class="ct-sec ct-two">
+    <div class="ct-pay"><div class="ct-sec-head"><h2>결제 안내</h2><button class="btn ghost" data-act="ct-pay">${icon('plus')}결제 추가</button></div>
+      ${groups.map(g => { const ps = c.payments.filter(p => p.payee === g); return `<div class="ct-pgroup"><h3>${esc(g)} <span class="note">${won(ps.reduce((a, p) => a + num(p.amount), 0))}</span></h3>
+        ${ps.map(p => `<div class="ct-prow ${p.paid ? 'paid' : ''}"><button class="settle ${p.paid ? 'done' : 'pending'}" data-act="ct-pay-toggle" data-id="${esc(p.id)}" aria-pressed="${!!p.paid}"><span class="s-box" aria-hidden="true"></span><b>${p.paid ? '결제 완료' : '결제 전'}</b></button>
+          <button class="ct-pname" data-act="ct-pay" data-id="${esc(p.id)}">${esc(p.name)}</button><span class="ct-pamt">${p.amount ? wonFull(p.amount) : '—'}</span></div>`).join('')}</div>`; }).join('')}
+      ${c.notes.length ? `<ul class="ct-pnotes">${c.notes.map(n => `<li>${esc(n)}${/(촬영|본식)\s*\d+\s*주\s*전/.test(n) && dl ? ` <b>→ ${esc(fmtDT(dl))} · ${dday(daysUntil(dl))}</b>` : ''}</li>`).join('')}</ul>` : ''}
+      ${c.notices.length ? `<div class="ct-notice"><b>안내사항</b>${c.notices.map(n => `<p>${esc(n)}</p>`).join('')}</div>` : ''}
+    </div>
+    <div class="ct-perks"><div class="ct-sec-head"><h2>제휴 혜택</h2><button class="btn ghost" data-act="ct-perk">${icon('plus')}추가</button></div>
+      ${c.perks.length ? c.perks.map(p => `<button class="ct-perk" data-act="ct-perk" data-id="${esc(p.id)}"><span>${esc(p.k)}</span><b>${esc(p.v || '—')}</b></button>`).join('') : '<p class="empty-mini">아직 없어요.</p>'}
+    </div>
+  </section>`;
+
+  return `<div class="wrap cl">${head}${stats}${roster}${todo}${sections}${payments}</div>`;
+}
+
+function ctFields(fields, rec) { return fields.map(f => f.row ? `<div class="two">${f.row.map(x => fieldHtml(x, rec[x.k])).join('')}</div>` : fieldHtml(f, rec[f.k])).join(''); }
+function openCtVendor(id) {
+  const c = contractsData(), r = c.roster.find(x => x.id === id) || { id: uid(), cat: '', name: '', staff: '', how: '', memo: '' }, isNew = !id;
+  showModal(isNew ? '계약 업체 추가' : '계약 업체 편집', ctFields([
+    { row: [{ k: 'cat', label: '분류', ph: '예: 혼주한복, 예복, 신혼여행' }, { k: 'name', label: '업체 이름', req: true, ph: '예: 아크레도' }] },
+    { k: 'staff', label: '담당자·지정', ph: '예: 유나실장님 지정' },
+    { k: 'how', label: '진행 방식', type: 'select', opts: () => [['', '플래너 통해'], ['개별', '개별 진행']] },
+    { k: 'memo', label: '메모', type: 'textarea' }
+  ], r), {
+    onSave: (d) => mutContracts(c2 => { const i = c2.roster.findIndex(x => x.id === r.id); const row = { ...r, ...d, manual: r.manual || isNew }; if (i >= 0) c2.roster[i] = row; else c2.roster.push(row); }),
+    onDelete: isNew ? null : () => mutContracts(c2 => { c2.roster = c2.roster.filter(x => x.id !== r.id); })
+  });
+}
+function openCtRow(secId, id) {
+  const c = contractsData(), s = c.sections.find(x => x.id === secId); if (!s) return;
+  const x = s.rows.find(y => y.id === id) || { id: uid(), k: '', v: '', date: '', time: '' }, isNew = !id;
+  showModal(`${s.title} · ${isNew ? '항목 추가' : x.k}`, ctFields([
+    { k: 'k', label: '항목', req: true, ph: '예: 헬퍼, 슈즈' },
+    { k: 'v', label: '내용', ph: '예: muul 제휴 · 230 사이즈', hint: '비워 두면 "미정"으로 보여요' },
+    { row: [{ k: 'date', label: '날짜 (있으면)', type: 'date' }, { k: 'time', label: '시간', type: 'time' }] }
+  ], x), {
+    onSave: (d) => mutContracts(c2 => { const s2 = c2.sections.find(y => y.id === secId); const i = s2.rows.findIndex(y => y.id === x.id); const row = { ...x, ...d, v: (d.v || '').trim() }; if (i >= 0) s2.rows[i] = row; else s2.rows.push(row); }),
+    onDelete: isNew ? null : () => mutContracts(c2 => { const s2 = c2.sections.find(y => y.id === secId); s2.rows = s2.rows.filter(y => y.id !== x.id); })
+  });
+}
+function openCtSec(id) {
+  const c = contractsData(), s = c.sections.find(x => x.id === id) || { id: uid(), title: '', vendor: '', date: '', time: '', rows: [], notes: [] }, isNew = !id;
+  showModal(isNew ? '일정 묶음 추가' : `${s.title} 편집`, ctFields([
+    { row: [{ k: 'title', label: '이름', req: true, ph: '예: 신혼여행' }, { k: 'vendor', label: '업체·장소', ph: '예: 허니문리조트' }] },
+    { row: [{ k: 'date', label: '날짜', type: 'date' }, { k: 'time', label: '시간', type: 'time' }] },
+    { k: 'notesText', label: '메모 (한 줄에 하나)', type: 'textarea' }
+  ], { ...s, notesText: s.notes.join('\n') }), {
+    onSave: (d) => mutContracts(c2 => { const row = { ...s, title: d.title, vendor: d.vendor, date: d.date, time: d.time, notes: String(d.notesText || '').split('\n').map(t => t.trim()).filter(Boolean) }; const i = c2.sections.findIndex(y => y.id === s.id); if (i >= 0) c2.sections[i] = row; else c2.sections.push(row); }),
+    onDelete: isNew ? null : () => mutContracts(c2 => { c2.sections = c2.sections.filter(y => y.id !== s.id); })
+  });
+}
+function openCtPay(id) {
+  const c = contractsData(), p = c.payments.find(x => x.id === id) || { id: uid(), payee: (c.payments[0] || {}).payee || '업체 직접 결제', name: '', amount: '', paid: '' }, isNew = !id;
+  showModal(isNew ? '결제 추가' : '결제 편집', ctFields([
+    { k: 'name', label: '내용', req: true, ph: '예: 스튜디오 · 클로드' },
+    { row: [{ k: 'amount', label: '금액 (원)', type: 'money' }, { k: 'payee', label: '결제처', type: 'datalist', opts: () => [...new Set(['업체 직접 결제', '플래너 결제', ...c.payments.map(x => x.payee)])] }] },
+    { k: 'paid', label: '상태', type: 'select', opts: () => [['', '결제 전'], ['Y', '결제 완료']] }
+  ], p), {
+    onSave: (d) => mutContracts(c2 => { const row = { ...p, ...d, amount: num(d.amount) }; const i = c2.payments.findIndex(y => y.id === p.id); if (i >= 0) c2.payments[i] = row; else c2.payments.push(row); }),
+    onDelete: isNew ? null : () => mutContracts(c2 => { c2.payments = c2.payments.filter(y => y.id !== p.id); })
+  });
+}
+function openCtPerk(id) {
+  const c = contractsData(), p = c.perks.find(x => x.id === id) || { id: uid(), k: '', v: '' }, isNew = !id;
+  showModal(isNew ? '제휴 혜택 추가' : '제휴 혜택 편집', ctFields([{ k: 'k', label: '분류', req: true }, { k: 'v', label: '내용' }], p), {
+    onSave: (d) => mutContracts(c2 => { const i = c2.perks.findIndex(y => y.id === p.id); const row = { ...p, ...d }; if (i >= 0) c2.perks[i] = row; else c2.perks.push(row); }),
+    onDelete: isNew ? null : () => mutContracts(c2 => { c2.perks = c2.perks.filter(y => y.id !== p.id); })
+  });
+}
+function openCtImport() {
+  const had = contractsData();
+  const body = `<p class="hint" style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-2)">플래너가 보내준 정리 글을 <b>그대로</b> 복사해서 붙여 넣으세요. ▪️로 시작하는 줄은 일정 묶음, "- 항목: 내용"은 세부 항목, 💳 아래는 결제 안내로 읽어요.</p>
+    <label for="ct-text">정리 내용<textarea class="field" id="ct-text" name="text" style="min-height:220px;font-size:13px" placeholder="▪️드레스 | 라포레 지정&#10;- 이미지투어: 2/24 (수) 15:00 ..."></textarea></label>
+    ${had.sections.length || had.roster.length ? '<p class="note" style="margin:0">지금 정리된 내용을 새 내용으로 바꿔요. 결제 완료 체크와 직접 추가한 업체는 그대로 남겨요.</p>' : ''}
+    <div id="ct-pv" class="imp-preview" aria-live="polite"></div>`;
+  showModal('플래너 정리 붙여넣기', body, {
+    wide: true,
+    onOpen: (dlg) => { const ta = $('#ct-text', dlg), pv = $('#ct-pv', dlg); ta.addEventListener('input', () => {
+      const r = parsePlanner(ta.value); if (!ta.value.trim()) { pv.innerHTML = ''; return; }
+      const evs = contractEvents(r).sort((a, b) => a.date.localeCompare(b.date));
+      pv.innerHTML = `<p><b>업체 ${r.roster.length}곳</b> · 일정 묶음 ${r.sections.length}개 · 결제 ${r.payments.length}건 (${wonFull(r.payments.reduce((a, p) => a + p.amount, 0))}) · 제휴 ${r.perks.length}개</p>
+        <div class="ct-todo">${r.roster.map(x => `<span class="ct-chip"><small>${esc(x.cat)}</small>${esc(x.name)}</span>`).join('')}</div>
+        ${evs.length ? `<p class="note">읽어낸 날짜: ${evs.map(e => `${fmtDT(e.date, e.time)} ${esc(e.title)}`).join(' / ')}</p>` : ''}`; }); },
+    onSave: (d) => {
+      const r = parsePlanner(d.text || '');
+      if (!r.sections.length && !r.payments.length) { toast('읽을 수 있는 내용이 없어요. ▪️로 시작하는 정리 글을 붙여 넣어 주세요.'); return; }
+      const old = contractsData();
+      r.payments.forEach(p => { const o = old.payments.find(x => x.name === p.name); if (o && o.paid) p.paid = o.paid; });
+      old.roster.filter(x => x.manual && !r.roster.some(y => y.name === x.name)).forEach(x => r.roster.push(x));
+      saveContracts(r); toast(`업체 ${r.roster.length}곳을 정리했어요`);
+    }
+  });
+}
+
 /* ---------- checklist view ---------- */
 function activeWedding() {
   if (setting('weddingDate')) return { label: '결혼식', date: setting('weddingDate'), time: setting('weddingTime') };
@@ -2667,6 +3031,14 @@ document.addEventListener('click', (e) => {
   else if (act === 'photo-info') openPhotoInfo();
   else if (act === 'final-venue') openFinalVenue();
   else if (act === 'split-budget') splitBudgetItems();
+  else if (act === 'ct-import') openCtImport();
+  else if (act === 'ct-vendor') openCtVendor(el.dataset.id);
+  else if (act === 'ct-row') openCtRow(el.dataset.sec, el.dataset.id);
+  else if (act === 'ct-row-new') openCtRow(el.dataset.sec);
+  else if (act === 'ct-sec') openCtSec(el.dataset.id);
+  else if (act === 'ct-pay') openCtPay(el.dataset.id);
+  else if (act === 'ct-perk') openCtPerk(el.dataset.id);
+  else if (act === 'ct-pay-toggle') { const id = el.dataset.id; mutContracts(c2 => { const p = c2.payments.find(x => x.id === id); if (p) p.paid = p.paid ? '' : 'Y'; }); }
   else if (act === 'settle-toggle') { const x = DB.expenses.find(r => r.id === el.dataset.id); if (x && x.settle) { const [st, dir] = x.settle.split(':'); const next = (st === 'done' ? 'pending' : 'done') + ':' + dir; store.upsert('expenses', { ...x, settle: next }); toast(st === 'done' ? '입금 대기로 되돌렸어요' : '입금 완료로 체크했어요'); } }
   else if (act === 'add-item') openForm('budget', null, { _group: el.dataset.g || '기타' });
   else if (act === 'manage-groups') openGroupManager();
