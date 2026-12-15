@@ -1126,6 +1126,18 @@ button.ct-chip:hover{border-style:solid;border-color:var(--ink)}
   .ct-prow{grid-template-columns:1fr auto}.ct-prow .settle{grid-column:1/-1;justify-self:start}
   .tabbar a{width:40px;height:40px}
 }
+
+.ct-money{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding:10px 12px;border-radius:14px;background:var(--sunken)}
+.ct-mbar{height:6px;border-radius:99px;background:rgba(27,20,32,.1);overflow:hidden}.ct-mbar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.ct-mrow{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:var(--ink-2)}
+.ct-mrow b.due{color:#A1250C}.ct-mrow b.ok{color:var(--positive)}
+.ct-exp{display:flex;flex-direction:column;gap:4px;padding-top:6px;border-top:1px dashed var(--line)}
+.ct-exp-main{all:unset;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:8px;font-size:13px;align-items:baseline}
+.ct-exp-main span{color:var(--ink-3)}.ct-exp-main strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ct-exp-main em{font-style:normal;font-weight:800}
+.ct-exp-main:hover strong{text-decoration:underline}
+.ct-exp-tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.ct-exp-tags .settle{padding:3px 8px 3px 4px;font-size:11px}
+.ct-paid{font-size:11px;font-weight:800;color:#11573C}.ct-paid.pend{color:#A1250C}
+.ct-orphans{background:#fff;border-radius:var(--r);padding:8px 18px 14px;display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
@@ -2587,15 +2599,46 @@ function contractEvents(c) {
   return out;
 }
 
+/* contracts ↔ budget expenses */
+const CT_KW = { '아이폰':3, 'dvd':3, '본식':1, '스냅':1, '드레스':2, '메이크업':2, '헤어':2, '스튜디오':2, '반지':2, '예물':2, '웨딩홀':2, '플래너':2, '한복':2, '예복':2, '촬영':1 };
+const normK = (t) => String(t || '').replace(/\s+/g, '').toLowerCase();
+function expenseLinks(c) {
+  const map = {}; c = c || contractsData();
+  DB.expenses.forEach(e => {
+    const b = DB.budget.find(x => x.id === e.budgetId);
+    const hay = normK([e.item, e.memo, b && b.name].join(' '));
+    let best = null, bs = 0;
+    c.roster.forEach(r => {
+      const keys = (r.kw ? String(r.kw).split(',') : [String(r.name || '').split(' ')[0]]).map(normK).filter(k => k.length >= 2);
+      let sc = keys.some(k => hay.includes(k)) ? 100 : 0;
+      if (!sc && !r.kw) {
+        const cat = normK(r.cat), need = Object.keys(CT_KW).filter(k => cat.includes(k));
+        if (need.length && need.every(k => hay.includes(k))) sc = need.reduce((a, k) => a + CT_KW[k], 0) - Object.keys(CT_KW).filter(k => hay.includes(k) && !cat.includes(k)).reduce((a, k) => a + CT_KW[k], 0);
+      }
+      if (sc > bs) { bs = sc; best = r; }
+    });
+    if (best) (map[best.id] = map[best.id] || []).push(e);
+  });
+  Object.values(map).forEach(l => l.sort((a, b) => String(a.date).localeCompare(String(b.date))));
+  return map;
+}
+function vendorMoney(c, r, pays, links) {
+  const ps = pays[r.id] || [], es = links[r.id] || [];
+  const contract = ps.reduce((a, p) => a + num(p.amount), 0), plannerPaid = ps.filter(p => p.paid).reduce((a, p) => a + num(p.amount), 0);
+  const spent = es.reduce((a, e) => a + num(e.amount), 0);
+  const paid = Math.max(plannerPaid, spent), total = Math.max(contract, spent);
+  return { ps, es, contract, spent, paid, total, left: Math.max(0, contract - paid), pendingSettle: es.filter(e => String(e.settle || '').startsWith('pending')) };
+}
 function contractsStrip() {
   const c = contractsData();
   if (!c.roster.length) return `<div class="wrap ct-strip"><a class="ct-cta" href="#/vendors">${picto('doc')}<span><b>계약한 업체를 한눈에</b><small>플래너가 정리해 준 내용을 붙여 넣으면 업체·일정·결제가 자동으로 정리돼요</small></span></a></div>`;
   const today = todayStr();
   const unbooked = c.sections.reduce((a, s) => a + s.rows.filter(x => !x.v).length, 0);
+  const stripLinks = expenseLinks(c);
   return `<section class="wrap ct-strip" aria-label="계약 업체">
     <div class="ct-strip-head"><h2>계약 업체 <span class="note">${c.roster.length}곳${unbooked ? ` · 미정 ${unbooked}개` : ''}</span></h2><a class="btn ghost" href="#/vendors">전체 보기</a></div>
     <div class="ct-row">${c.roster.map((r, i) => { const next = rosterDates(c, r).find(d => d.date >= today);
-      return `<a class="ct-card" href="#/vendors" style="--tb:${PASTELS[i % PASTELS.length]}"><span class="ct-cat">${esc(r.cat)}</span><strong>${esc(r.name)}</strong>${next ? `<span class="ct-next">${mmdd(next.date)} · ${esc(next.label.split(' ')[0])}</span>` : `<span class="ct-next dim">${r.how === '개별' ? '개별 진행' : '일정 없음'}</span>`}</a>`; }).join('')}</div>
+      return `<a class="ct-card" href="#/vendors" style="--tb:${PASTELS[i % PASTELS.length]}"><span class="ct-cat">${esc(r.cat)}</span><strong>${esc(r.name)}</strong>${(() => { const ex = (stripLinks[r.id] || []); const pend = ex.some(e => String(e.settle || '').startsWith('pending')); return ex.length ? `<span class="ct-paid ${pend ? 'pend' : ''}">${won(ex.reduce((a, e) => a + num(e.amount), 0))} 지출${pend ? ' · 정산 대기' : ''}</span>` : ''; })()}${next ? `<span class="ct-next">${mmdd(next.date)} · ${esc(next.label.split(' ')[0])}</span>` : `<span class="ct-next dim">${r.how === '개별' ? '개별 진행' : '일정 없음'}</span>`}</a>`; }).join('')}</div>
   </section>`;
 }
 
@@ -2607,19 +2650,23 @@ function vendorsHtml() {
 
   const evs = contractEvents(c).filter(x => x.date >= today).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
   const next = evs[0];
-  const total = c.payments.reduce((a, p) => a + num(p.amount), 0), paid = c.payments.filter(p => p.paid).reduce((a, p) => a + num(p.amount), 0);
+  const links = expenseLinks(c), mon = c.roster.map(r => vendorMoney(c, r, pays, links));
+  const linkedPayIds = new Set(mon.flatMap(m => m.ps.map(p => p.id)));
+  const loose = c.payments.filter(p => !linkedPayIds.has(p.id));
+  const total = mon.reduce((a, m) => a + m.total, 0) + loose.reduce((a, p) => a + num(p.amount), 0);
+  const paid = mon.reduce((a, m) => a + m.paid, 0) + loose.filter(p => p.paid).reduce((a, p) => a + num(p.amount), 0);
+  const pendingCash = mon.flatMap(m => m.pendingSettle);
   const unbooked = c.sections.flatMap(s => s.rows.filter(x => !x.v).map(x => ({ s, x })));
   const dl = payDeadline(c);
   const stats = `<div class="ct-stats">
     <div class="ct-stat s1"><span>계약 업체</span><strong>${c.roster.length}곳</strong><small>${c.roster.filter(r => r.how === '개별').length}곳 개별 진행</small></div>
     <div class="ct-stat s2"><span>다음 일정</span><strong>${next ? dday(daysUntil(next.date)) : '—'}</strong><small>${next ? `${mmdd(next.date)} ${esc(next.title)}` : '예정된 일정 없음'}</small></div>
-    <div class="ct-stat s3"><span>결제</span><strong>${won(paid)} <em>/ ${won(total)}</em></strong><small>${dl ? `잔금 기한 ${mmdd(dl)} · ${dday(daysUntil(dl))}` : `${c.payments.filter(p => !p.paid).length}건 남음`}</small></div>
+    <div class="ct-stat s3"><span>결제</span><strong>${won(paid)} <em>/ ${won(total)}</em></strong><small>${pendingCash.length ? `현금 정산 대기 ${pendingCash.length}건 · ` : ''}${dl ? `잔금 기한 ${mmdd(dl)} · ${dday(daysUntil(dl))}` : `${c.payments.filter(p => !p.paid).length}건 남음`}</small></div>
     <div class="ct-stat s4"><span>아직 미정</span><strong>${unbooked.length}개</strong><small>아래 '정해야 할 것'에서 채워요</small></div>
   </div>`;
 
   const roster = `<section class="ct-sec"><div class="ct-sec-head"><h2>계약한 곳</h2></div><div class="ct-grid">${c.roster.map((r, i) => {
-    const ps = pays[r.id] || [], ds = rosterDates(c, r), nx = ds.find(d => d.date >= today);
-    const sum = ps.reduce((a, p) => a + num(p.amount), 0);
+    const ds = rosterDates(c, r), nx = ds.find(d => d.date >= today), m = mon[i];
     return `<article class="ct-vcard" style="--tb:${PASTELS[i % PASTELS.length]}">
       <div class="ct-vtop"><span class="ct-cat">${esc(r.cat)}</span>${r.how === '개별' ? '<span class="badge">개별 진행</span>' : ''}<button class="btn ghost icon-btn ct-edit" data-act="ct-vendor" data-id="${esc(r.id)}" aria-label="${esc(r.name)} 편집">${icon('gear')}</button></div>
       <h3>${esc(r.name)}</h3>
@@ -2627,10 +2674,20 @@ function vendorsHtml() {
       ${r.memo ? `<p class="ct-staff">${esc(r.memo)}</p>` : ''}
       <div class="ct-vfoot">
         <span>${nx ? `<b>${mmdd(nx.date)}</b> ${esc(nx.label)}${nx.time ? ' ' + esc(nx.time) : ''}` : '<span class="dim">예정 일정 없음</span>'}</span>
-        ${sum ? `<span class="ct-sum ${ps.every(p => p.paid) ? 'ok' : ''}">${won(sum)}${ps.every(p => p.paid) ? ' · 완료' : ''}</span>` : ''}
+        ${m.total ? `<span class="ct-sum ${m.contract && m.left === 0 ? 'ok' : ''}">${won(m.total)}${m.contract && m.left === 0 ? ' · 완료' : ''}</span>` : ''}
       </div>
+      ${m.es.length || m.contract ? `<div class="ct-money">
+        ${m.contract ? `<div class="ct-mbar"><i style="width:${Math.min(100, Math.round(m.paid / m.contract * 100))}%"></i></div><div class="ct-mrow"><span>계약 ${won(m.contract)}</span><span>지급 ${won(m.paid)}</span><b class="${m.left ? 'due' : 'ok'}">${m.left ? `남은 ${won(m.left)}` : '완납'}</b></div>` : ''}
+        ${m.es.map(e => `<div class="ct-exp"><button class="ct-exp-main" data-act="edit" data-sheet="expenses" data-id="${esc(e.id)}"><span>${mmdd(e.date)}</span><strong>${esc(e.item)}</strong><em>${won(e.amount)}</em></button>
+          <div class="ct-exp-tags">${e.kind ? `<span class="badge">${esc(e.kind)}</span>` : ''}${e.payer ? `<span class="payer">${esc(e.payer)}</span>` : ''}${e.settle ? settleChip(e) : ''}</div></div>`).join('')}
+      </div>` : ''}
     </article>`; }).join('')}</div></section>`;
 
+  const linkedIds = new Set(Object.values(links).flat().map(e => e.id));
+  const orphan = DB.expenses.filter(e => !linkedIds.has(e.id) && /계약금|중도금|잔금/.test(String(e.kind) + ' ' + e.item));
+  const orphanHtml = orphan.length ? `<section class="ct-sec"><div class="ct-sec-head"><h2>업체와 연결 안 된 계약 지출</h2><span class="note">업체를 추가하거나, 업체 편집의 '예산 지출 연결 단어'에 이름을 넣으면 묶여요</span></div>
+    <div class="ct-orphans">${orphan.map(e => `<div class="ct-exp"><button class="ct-exp-main" data-act="edit" data-sheet="expenses" data-id="${esc(e.id)}"><span>${mmdd(e.date)}</span><strong>${esc(e.item)}</strong><em>${won(e.amount)}</em></button>
+      <div class="ct-exp-tags">${e.kind ? `<span class="badge">${esc(e.kind)}</span>` : ''}${e.payer ? `<span class="payer">${esc(e.payer)}</span>` : ''}${e.settle ? settleChip(e) : ''}<button class="linkish" data-act="ct-vendor-from" data-id="${esc(e.id)}">이 지출로 업체 추가</button></div></div>`).join('')}</div></section>` : '';
   const todo = unbooked.length ? `<section class="ct-sec"><div class="ct-sec-head"><h2>정해야 할 것</h2><span class="note">눌러서 업체나 내용을 채워요</span></div>
     <div class="ct-todo">${unbooked.map(({ s, x }) => `<button class="ct-chip" data-act="ct-row" data-sec="${esc(s.id)}" data-id="${esc(x.id)}"><small>${esc(s.title)}</small>${esc(x.k)}</button>`).join('')}</div></section>` : '';
 
@@ -2660,7 +2717,7 @@ function vendorsHtml() {
     </div>
   </section>`;
 
-  return `<div class="wrap cl">${head}${stats}${roster}${todo}${sections}${payments}</div>`;
+  return `<div class="wrap cl">${head}${stats}${roster}${orphanHtml}${todo}${sections}${payments}</div>`;
 }
 
 function ctFields(fields, rec) { return fields.map(f => f.row ? `<div class="two">${f.row.map(x => fieldHtml(x, rec[x.k])).join('')}</div>` : fieldHtml(f, rec[f.k])).join(''); }
@@ -2670,6 +2727,7 @@ function openCtVendor(id) {
     { row: [{ k: 'cat', label: '분류', ph: '예: 혼주한복, 예복, 신혼여행' }, { k: 'name', label: '업체 이름', req: true, ph: '예: 아크레도' }] },
     { k: 'staff', label: '담당자·지정', ph: '예: 유나실장님 지정' },
     { k: 'how', label: '진행 방식', type: 'select', opts: () => [['', '플래너 통해'], ['개별', '개별 진행']] },
+    { k: 'kw', label: '예산 지출 연결 단어', ph: '예: 아이폰 스냅, 프로즈', hint: '예산 탭 지출 내용에 이 단어가 있으면 이 업체로 묶어요. 쉼표로 여러 개, 비워 두면 업체 이름·분류로 자동 연결해요.' },
     { k: 'memo', label: '메모', type: 'textarea' }
   ], r), {
     onSave: (d) => mutContracts(c2 => { const i = c2.roster.findIndex(x => x.id === r.id); const row = { ...r, ...d, manual: r.manual || isNew }; if (i >= 0) c2.roster[i] = row; else c2.roster.push(row); }),
@@ -3033,6 +3091,7 @@ document.addEventListener('click', (e) => {
   else if (act === 'split-budget') splitBudgetItems();
   else if (act === 'ct-import') openCtImport();
   else if (act === 'ct-vendor') openCtVendor(el.dataset.id);
+  else if (act === 'ct-vendor-from') { const e = DB.expenses.find(x => x.id === el.dataset.id); if (e) { const nm = String(e.item).replace(/계약금|중도금|잔금|\(.*?\)/g, '').trim() || e.item; mutContracts(c2 => { c2.roster.push({ id: uid(), cat: nm, name: nm, staff: '', how: '', memo: '', kw: nm, manual: true }); }); toast(`'${nm}' 업체를 추가했어요. 설정 아이콘으로 이름을 다듬을 수 있어요`); } }
   else if (act === 'ct-row') openCtRow(el.dataset.sec, el.dataset.id);
   else if (act === 'ct-row-new') openCtRow(el.dataset.sec);
   else if (act === 'ct-sec') openCtSec(el.dataset.id);
